@@ -1,0 +1,19 @@
+[tool.poetry]
+name = "textual-annotator"
+version = "0.1.0"
+description = "Interactive Text Annotation within the Terminal"
+authors = ["Atabak Hafeez <atabak.hafeez@hrforecast.de>"]
+license = "MIT"
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+textual = "^0.38.1"
+
+
+[tool.poetry.group.dev.dependencies]
+textual-dev = "^1.2.1"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

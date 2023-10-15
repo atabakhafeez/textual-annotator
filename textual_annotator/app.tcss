@@ -1,0 +1,81 @@
+$main-lighten-2: #9061F9;
+$main-lighten-1: #7E3AF2;
+$main: #6C2BD9;
+$main-darken-1: #5521B5;
+$main-darken-2: #4A1D96;
+
+$left-border-trim: vkey $main-lighten-2 15%;
+
+* {
+  scrollbar-color: $panel;
+  scrollbar-color-hover: $main-lighten-1 40%;
+  scrollbar-color-active: $main-darken-1;
+  scrollbar-background-active: $background;
+  scrollbar-background-hover: $background;
+}
+
+Sidebar {
+  dock: left;
+  height: 1fr;
+  width: 42;
+  background: $background 15%;
+}
+
+Sidebar #sidebar-header-container {
+  height: 4;
+  padding: 1 2;
+  background: $main-darken-2 10%;
+}
+
+Sidebar .app-title {
+  color: $main-lighten-2;
+  text-style: bold;
+  background: $main-darken-2 10%;
+}
+
+Sidebar .app-subtitle {
+  color: $text-muted;
+  background: $main-darken-2 10%;
+}
+
+Sidebar #sidebar-body-container {
+  height: 1fr;
+  padding: 1 2;
+}
+
+Annotator {
+  height: 1fr;
+  width: 1fr;
+  margin: 1 2;
+  padding: 2 12;
+  background: $background;
+}
+
+Annotator Button {
+  width: 1fr;
+}
+
+Annotator #buttons {
+  dock: bottom;
+  height: auto;
+}
+
+Annotator #annotator-option-list {
+    dock: bottom;
+    height: auto;
+}
+
+Annotator AnnotationData {
+    width: 1fr;
+    height: 9;
+    padding: 1 2;
+    background: $panel;
+    border: $secondary tall;
+    align: center middle;
+}
+
+AnnotationData Static {
+    width: auto;
+    height: 1fr;
+    align: center middle;
+}
