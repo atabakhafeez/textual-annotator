@@ -1,3 +1,7 @@
+"""
+Module to define the TextualAnnotator app.
+"""
+
 from __future__ import annotations
 
 from typing import Union
@@ -11,10 +15,21 @@ from textual.widget import Widget
 from textual.widgets import Label, Static, ProgressBar, Footer, OptionList
 
 
+class ProgressCount(Widget):
+    """A widget to show the progress count"""
+
+    count: int = reactive(0)
+
+    def __init__(self, total_examples: int = 0):
+        super().__init__()
+        self.total_examples = total_examples
+
+    def render(self) -> str:
+        return f"{self.count} of {self.total_examples}"
+
+
 class AnnotationProgress(Widget):
     """A widget to show the annotation progress"""
-
-    _count: int = reactive(0)
 
     def __init__(self, total_examples: int = 0):
         super().__init__()
@@ -23,15 +38,12 @@ class AnnotationProgress(Widget):
     def compose(self) -> ComposeResult:
         yield Label("Progress: ", id="progress-label")
         yield ProgressBar(total=self.total_examples, show_eta=False, name="Progress")
-        yield Static(f"{self._count} of {self.total_examples}", id="progress-count")
+        yield ProgressCount(total_examples=self.total_examples)
 
     def update(self, count: int):
         """Advance the progress"""
-        self._count = count
         self.query_one(ProgressBar).update(progress=count)
-        self.query_one("#progress-count").update(
-            f"{self._count} of {self.total_examples}"
-        )
+        self.query_one(ProgressCount).count = count
 
 
 class Sidebar(Widget):
@@ -65,6 +77,7 @@ class Sidebar(Widget):
 
 class AnnotationData(Static):
     """A widget to show the current annotation data"""
+
     BORDER_TITLE = "Annotation Data"
 
     def compose(self) -> ComposeResult:
@@ -137,15 +150,15 @@ class TextualAnnotator(App):
         return example_index
 
 
-if __name__ == "__main__":
-    examples = [
-        "This is an example sentence",
-        "This is another example sentence",
-    ]
-    options = ["Valid", "Invalid"]
+EXAMPLES = [
+    "This is an example sentence",
+    "This is another example sentence",
+]
+OPTIONS = ["Valid", "Invalid"]
 
+if __name__ == "__main__":
     app = TextualAnnotator(
-        examples=examples,
-        options=options,
+        examples=EXAMPLES,
+        options=OPTIONS,
     )
     app.run()
