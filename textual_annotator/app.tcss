@@ -65,7 +65,7 @@ Annotator #annotator-option-list {
     height: auto;
 }
 
-Annotator AnnotationData {
+Annotator AnnotationViewer {
     width: 1fr;
     height: 9;
     padding: 1 2;
@@ -74,7 +74,7 @@ Annotator AnnotationData {
     align: center middle;
 }
 
-AnnotationData Static {
+AnnotationViewer Static {
     width: auto;
     height: 1fr;
     align: center middle;
