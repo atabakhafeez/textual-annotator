@@ -26,23 +26,22 @@ class BaseAnnotator(Widget):
     """A base class for the annotator"""
 
 
-class AnnotationOption(Option):
-    """A label for an annotation"""
-
-    def __init__(self, label: str):
-        super().__init__(label)
-        self.label = label
-
-
 class OptionsAnnotator(BaseAnnotator):
     """A widget to allow annotating options"""
+
+    class AnnotationOption(Option):
+        """A label for an annotation"""
+
+        def __init__(self, label: str):
+            super().__init__(label)
+            self.label = label
 
     def __init__(self, options: list[str] = None):
         super().__init__()
         self._options = options
 
     def compose(self) -> ComposeResult:
-        options = [AnnotationOption(label) for label in self._options]
+        options = [self.AnnotationOption(label) for label in self._options]
         yield OptionList(*options, id="annotator-option-list")
 
     @on(OptionList.OptionSelected, "#annotator-option-list")

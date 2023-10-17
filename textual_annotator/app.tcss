@@ -43,6 +43,10 @@ Sidebar #sidebar-body-container {
   padding: 1 2;
 }
 
+Sidebar #progress {
+  height: 3;
+}
+
 AnnotationViewer Static {
     width: auto;
     height: 1fr;
