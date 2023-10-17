@@ -10,7 +10,7 @@ from textual.binding import Binding
 from textual.reactive import reactive
 from textual.widgets import Footer
 
-from textual_annotator.annotations import AnnotationMeta, Annotation
+from textual_annotator.annotations import AnnotationMeta, Annotation, save_annotations
 from textual_annotator.widgets.annotator import AnnotationViewer, Annotator
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
 
@@ -81,11 +81,16 @@ class TextualAnnotator(App):
 
         return example_index
 
-    def action_save(self):
+    @on(AnnotationProgress.AnnotationComplete)
+    async def on_annotation_complete(self):
+        """Handle the event when the annotation is complete"""
+        await self.action_save()
+
+    async def action_save(self):
         """Save the annotations"""
+        print("Saving annotations...")
         print(self.annotations)
-        # pylint: disable=fixme
-        # TODO: Save the annotations
+        save_annotations(self.annotations.values())
 
 
 EXAMPLES = [

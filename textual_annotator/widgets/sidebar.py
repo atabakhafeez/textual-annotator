@@ -2,12 +2,14 @@
 This module contains the widgets for the sidebar.
 """
 
-
 from __future__ import annotations
+
+from dataclasses import dataclass
 
 from rich.text import Text
 from textual.app import ComposeResult
 from textual.containers import Vertical
+from textual.message import Message
 from textual.reactive import reactive
 from textual.widget import Widget
 from textual.widgets import Label, ProgressBar, Static
@@ -29,6 +31,10 @@ class ProgressCount(Widget):
 class AnnotationProgress(Widget):
     """A widget to show the annotation progress"""
 
+    @dataclass
+    class AnnotationComplete(Message):
+        """A message to indicate the annotation is complete"""
+
     def __init__(self, total_examples: int = 0):
         super().__init__()
         self.total_examples = total_examples
@@ -42,6 +48,9 @@ class AnnotationProgress(Widget):
         """Advance the progress"""
         self.query_one(ProgressBar).update(progress=count)
         self.query_one(ProgressCount).count = count
+
+        if count == self.total_examples:
+            self.post_message(self.AnnotationComplete())
 
 
 class Sidebar(Widget):

@@ -1,0 +1,14 @@
+[
+  {
+    "example": "This is an example sentence",
+    "meta": {
+      "label": "Valid"
+    }
+  },
+  {
+    "example": "This is another example sentence",
+    "meta": {
+      "label": "Invalid"
+    }
+  }
+]
