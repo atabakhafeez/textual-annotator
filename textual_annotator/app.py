@@ -11,7 +11,11 @@ from textual.reactive import reactive
 from textual.widgets import Footer
 
 from textual_annotator.annotations import AnnotationMeta, Annotation, save_annotations
-from textual_annotator.widgets.annotator import AnnotationViewer, Annotator
+from textual_annotator.widgets.annotator import (
+    AnnotationViewer,
+    Annotator,
+    LabelSelected,
+)
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
 
 
@@ -29,19 +33,25 @@ class TextualAnnotator(App):
 
     example_index = reactive(0)
 
-    def __init__(self, examples: list[str] = None, options: list[str] = None):
+    def __init__(
+        self,
+        examples: list[str] = None,
+        options: list[str] = None,
+        free_text: bool = False,
+    ):
         super().__init__()
         self.examples = examples
         self.options = options
+        self.free_text = free_text
         self.annotations: dict[int, Annotation] = {}
 
     def compose(self) -> ComposeResult:
         yield Sidebar(total_examples=len(self.examples))
-        yield Annotator(options=self.options)
+        yield Annotator(options=self.options, free_text=self.free_text)
         yield Footer()
 
-    @on(Annotator.LabelSelection)
-    async def on_option_selected(self, event: Annotator.LabelSelection):
+    @on(LabelSelected)
+    async def on_option_selected(self, event: LabelSelected):
         """Handle the event when an option is selected"""
         new_label = self.mark_example(self.example_index, event.label)
         if new_label:
@@ -49,11 +59,6 @@ class TextualAnnotator(App):
             progress.update(len(self.annotations))
 
         self.example_index += 1
-
-    def get_highlighted_label(self) -> str:
-        """Get the highlighted label"""
-        annotator = self.query_one(Annotator)
-        return annotator.get_highlighted_label()
 
     def mark_example(self, example_index: int, label: str) -> str | None:
         """Mark an example with a label"""
@@ -82,11 +87,11 @@ class TextualAnnotator(App):
         return example_index
 
     @on(AnnotationProgress.AnnotationComplete)
-    async def on_annotation_complete(self):
+    def on_annotation_complete(self):
         """Handle the event when the annotation is complete"""
-        await self.action_save()
+        self.action_save()
 
-    async def action_save(self):
+    def action_save(self):
         """Save the annotations"""
         print("Saving annotations...")
         print(self.annotations)
@@ -103,5 +108,6 @@ if __name__ == "__main__":
     app = TextualAnnotator(
         examples=EXAMPLES,
         options=OPTIONS,
+        free_text=True,
     )
     app.run()

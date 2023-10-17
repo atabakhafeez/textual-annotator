@@ -43,26 +43,18 @@ Sidebar #sidebar-body-container {
   padding: 1 2;
 }
 
+AnnotationViewer Static {
+    width: auto;
+    height: 1fr;
+    align: center middle;
+}
+
 Annotator {
   height: 1fr;
   width: 1fr;
   margin: 1 2;
   padding: 2 12;
   background: $background;
-}
-
-Annotator Button {
-  width: 1fr;
-}
-
-Annotator #buttons {
-  dock: bottom;
-  height: auto;
-}
-
-Annotator #annotator-option-list {
-    dock: bottom;
-    height: auto;
 }
 
 Annotator AnnotationViewer {
@@ -74,8 +66,19 @@ Annotator AnnotationViewer {
     align: center middle;
 }
 
-AnnotationViewer Static {
-    width: auto;
-    height: 1fr;
-    align: center middle;
+BaseAnnotator {
+    height: auto;
+}
+
+Annotator Vertical {
+    dock: bottom;
+    height: auto;
+}
+
+FreeTextAnnotator Input {
+    border: tall $accent;
+}
+
+OptionsAnnotator OptionList {
+    border: tall $accent;
 }
