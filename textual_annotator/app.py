@@ -19,8 +19,8 @@ from textual_annotator.annotations import (
 from textual_annotator.widgets.annotation_viewer import AnnotationViewer
 from textual_annotator.widgets.annotator import (
     Annotator,
-    LabelSelected,
 )
+from textual_annotator.widgets.messages import LabelSelected
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
 from textual_annotator.widgets.static_text_area import SpanLabelled
 

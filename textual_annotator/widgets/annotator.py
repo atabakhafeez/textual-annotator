@@ -4,24 +4,15 @@ This module contains the widgets for the annotator.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
-
 from textual import on
 from textual.app import ComposeResult
 from textual.containers import Vertical
-from textual.message import Message
 from textual.widget import Widget
 from textual.widgets import OptionList, Input
 from textual.widgets.option_list import Option
 
 from .annotation_viewer import AnnotationViewer
-
-
-@dataclass
-class LabelSelected(Message):
-    """A message to indicate the selected label"""
-
-    label: str
+from .messages import LabelSelected
 
 
 class BaseAnnotator(Widget):
