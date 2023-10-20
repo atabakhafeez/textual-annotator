@@ -64,9 +64,27 @@ AnnotatorMain AnnotationViewer {
     align: center middle;
 }
 
-AnnotatorMain Vertical {
+AnnotatorMain #annotator {
     dock: bottom;
     height: auto;
+}
+
+AnnotatorMain #annotator {
+    dock: bottom;
+    height: auto;
+}
+
+AnnotatorMain #buttons {
+    dock: bottom;
+    height: auto;
+    layout: grid;
+    grid-size: 2;
+    grid-gutter: 2;
+    padding: 2;
+}
+
+AnnotatorMain #buttons Button {
+    width: 100%;
 }
 
 BaseAnnotator {
@@ -77,6 +95,35 @@ FreeTextAnnotator Input {
     border: tall $accent;
 }
 
-OptionsAnnotator OptionList {
+OptionsAnnotator RadioSet {
+    border: tall $accent;
+    width: 100%;
+}
+
+SpansAnnotator {
+    width: 1fr;
+    height: auto;
+    padding: 1 2;
+    background: $panel;
+    border: $secondary tall;
+    align: center middle;
+}
+
+SpansAnnotator SpanSelectableTextArea {
+    background: $panel;
+    width: 100%;
+    height: auto;
+    margin: 1 2;
+    padding: 1 2;
+    border: tall $accent;
+}
+
+SpansAnnotator RadioSet {
+    width: 100%;
+    layout: grid;
+    grid-size: 3;
+    grid-gutter: 2;
+    margin: 1 2;
+    padding: 1 2;
     border: tall $accent;
 }

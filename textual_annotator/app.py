@@ -4,6 +4,8 @@ Module to define the TextualAnnotator app.
 
 from __future__ import annotations
 
+from typing import Optional
+
 from textual import on
 from textual.app import App, ComposeResult
 from textual.binding import Binding
@@ -13,15 +15,12 @@ from textual.widgets import Footer
 from textual_annotator.annotations import (
     AnnotationMeta,
     Annotation,
-    save_annotations,
     Span,
+    save_annotations,
 )
-from textual_annotator.widgets.annotation_viewer import AnnotationViewer
 from textual_annotator.widgets.main import AnnotatorMain
-
-from textual_annotator.widgets.messages import LabelSelected
+from textual_annotator.widgets.messages import LabelSubmitted
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
-from textual_annotator.widgets.static_text_area import SpanLabelled
 
 
 class TextualAnnotator(App):
@@ -41,7 +40,7 @@ class TextualAnnotator(App):
     def __init__(
         self,
         examples: list[str],
-        options: list[str],
+        options: Optional[list[str]] = None,
         free_text: bool = False,
         span_labelling: bool = False,
     ):
@@ -61,13 +60,21 @@ class TextualAnnotator(App):
         )
         yield Footer()
 
-    @on(LabelSelected)
-    def on_option_selected(self, event: LabelSelected):
-        """Handle the event when an option is selected"""
-        new_label = self.mark_example_label(self.example_index, event.label)
-        if new_label:
-            self.update_progress()
+    @on(LabelSubmitted)
+    def on_option_selected(self, event: LabelSubmitted):
+        """Handle the event when a label is submitted"""
+        label = event.label
+        if label:
+            self.mark_example_label(self.example_index, label)
 
+        spans = event.spans
+        if spans:
+            self.mark_example_span(
+                self.example_index, Span(event.start, event.end, event.label)
+            )
+
+        print(event, "submitted")
+        self.update_progress()
         self.example_index += 1
 
     def update_progress(self):
@@ -87,15 +94,6 @@ class TextualAnnotator(App):
         )
         return label
 
-    @on(SpanLabelled)
-    def on_span_labelled(self, event: SpanLabelled):
-        """Handle the event when a span is labelled"""
-        new_span = self.mark_example_span(
-            self.example_index, Span(event.start, event.end, event.label)
-        )
-        if new_span:
-            self.update_progress()
-
     def mark_example_span(self, example_index: int, span: Span) -> Span | None:
         """Mark an example with a label"""
         if annotation := self.annotations.get(example_index):
@@ -106,8 +104,7 @@ class TextualAnnotator(App):
 
     def watch_example_index(self, example_index: int):
         """Watch the example index and update the annotation text"""
-        annotation_viewer = self.query_one(AnnotationViewer)
-        annotation_viewer.update_text(self.examples[example_index])
+        self.query_one(AnnotatorMain).update_viewer(self.examples[example_index])
 
     def validate_example_index(self, example_index: int) -> int:
         """Validate the example index"""
@@ -147,7 +144,7 @@ OPTIONS = ["Valid", "Invalid"]
 if __name__ == "__main__":
     app = TextualAnnotator(
         examples=EXAMPLES,
-        options=OPTIONS,
+        # options=OPTIONS,
         # free_text=True,
         span_labelling=True,
     )

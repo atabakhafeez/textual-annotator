@@ -3,33 +3,26 @@ from __future__ import annotations
 
 from textual import on
 from textual.app import ComposeResult
-from textual.widgets import OptionList
-from textual.widgets._option_list import Option
+from textual.widgets import RadioSet, RadioButton
 
 from textual_annotator.widgets.annotators.base import BaseAnnotator
-from textual_annotator.widgets.messages import LabelSelected
 
 
 class OptionsAnnotator(BaseAnnotator):
     """A widget to allow annotating options"""
 
-    class AnnotationOption(Option):
-        """A label for an annotation"""
-
-        def __init__(self, label: str):
-            super().__init__(label)
-            self.label = label
-
     def __init__(self, options: list[str] = None):
         super().__init__()
         self._options = options
+        self.option_selected = None
 
     def compose(self) -> ComposeResult:
-        options = [self.AnnotationOption(label) for label in self._options]
-        yield OptionList(*options, id="annotator-option-list")
+        with RadioSet():
+            for label in self._options:
+                yield RadioButton(label=label, value=False, name=label)
 
-    @on(OptionList.OptionSelected, "#annotator-option-list")
-    def post_selected_label(self, event: OptionList.OptionSelected):
-        """Post the selected label to the annotation viewer"""
-        label = event.option.label
-        self.post_message(LabelSelected(label))
+    @on(RadioSet.Changed)
+    def handle_changed(self, event: RadioSet.Changed):
+        """Handle the event when a radio button is pressed"""
+        print(event.pressed.name)
+        self.option_selected = event.pressed.name
