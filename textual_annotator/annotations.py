@@ -13,10 +13,21 @@ from textual_annotator import DATA_FOLDER
 
 @dataclass_json
 @dataclass
+class Span:
+    """A dataclass to represent a span"""
+
+    start: int
+    end: int
+    label: str
+
+
+@dataclass_json
+@dataclass
 class AnnotationMeta:
     """A dataclass to represent the annotation meta"""
 
     label: Union[str, None] = None
+    spans: list[Span] = None
 
 
 @dataclass_json

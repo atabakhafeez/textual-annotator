@@ -11,8 +11,10 @@ from textual.app import ComposeResult
 from textual.containers import Vertical
 from textual.message import Message
 from textual.widget import Widget
-from textual.widgets import Static, OptionList, Input
+from textual.widgets import OptionList, Input
 from textual.widgets.option_list import Option
+
+from .annotation_viewer import AnnotationViewer
 
 
 @dataclass
@@ -68,25 +70,22 @@ class FreeTextAnnotator(BaseAnnotator):
         self.query_one(Input).value = ""
 
 
-class AnnotationViewer(Static):
-    """A widget to show the current annotation data"""
-
-    BORDER_TITLE = "Annotation Data"
-
-    def compose(self) -> ComposeResult:
-        yield Static("", id="annotation")
-
-
 class Annotator(Widget):
     """The main widget to show the current annotation"""
 
-    def __init__(self, options: list[str] = None, free_text: bool = False):
+    def __init__(
+        self,
+        options: list[str] = None,
+        free_text: bool = False,
+        span_labelling: bool = False,
+    ):
         super().__init__()
         self._options = options
         self._free_text = free_text
+        self._span_labelling = span_labelling
 
     def compose(self) -> ComposeResult:
-        yield AnnotationViewer()
+        yield AnnotationViewer(span_labelling=self._span_labelling)
 
         with Vertical(id="annotator"):
             if self._options is not None:

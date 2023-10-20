@@ -47,12 +47,6 @@ Sidebar #progress {
   height: 3;
 }
 
-AnnotationViewer Static {
-    width: auto;
-    height: 1fr;
-    align: center middle;
-}
-
 Annotator {
   height: 1fr;
   width: 1fr;
