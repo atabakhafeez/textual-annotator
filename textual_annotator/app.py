@@ -17,9 +17,8 @@ from textual_annotator.annotations import (
     Span,
 )
 from textual_annotator.widgets.annotation_viewer import AnnotationViewer
-from textual_annotator.widgets.annotator import (
-    Annotator,
-)
+from textual_annotator.widgets.main import AnnotatorMain
+
 from textual_annotator.widgets.messages import LabelSelected
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
 from textual_annotator.widgets.static_text_area import SpanLabelled
@@ -55,7 +54,7 @@ class TextualAnnotator(App):
 
     def compose(self) -> ComposeResult:
         yield Sidebar(total_examples=len(self.examples))
-        yield Annotator(
+        yield AnnotatorMain(
             options=self.options,
             free_text=self.free_text,
             span_labelling=self.span_labelling,

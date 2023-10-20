@@ -47,7 +47,7 @@ Sidebar #progress {
   height: 3;
 }
 
-Annotator {
+AnnotatorMain {
   height: 1fr;
   width: 1fr;
   margin: 1 2;
@@ -55,7 +55,7 @@ Annotator {
   background: $background;
 }
 
-Annotator AnnotationViewer {
+AnnotatorMain AnnotationViewer {
     width: 1fr;
     height: 9;
     padding: 1 2;
@@ -64,12 +64,12 @@ Annotator AnnotationViewer {
     align: center middle;
 }
 
-BaseAnnotator {
+AnnotatorMain Vertical {
+    dock: bottom;
     height: auto;
 }
 
-Annotator Vertical {
-    dock: bottom;
+BaseAnnotator {
     height: auto;
 }
 
