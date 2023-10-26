@@ -30,36 +30,6 @@ class SpanLabelled(Message):
 DUMMY_OPTIONS = ["dummy1", "dummy2", "dummy3"]
 
 
-class SpansListView(Widget):
-    """A widget to display the spans"""
-
-    BORDER_TITLE = "Spans"
-
-    def __init__(self):
-        super().__init__()
-        self.spans = [Span(0, 5, "dummy1")]
-
-    def compose(self) -> ComposeResult:
-        yield ListView(*self._spans_to_list_items())
-
-    def append_span(self, span: Span) -> None:
-        """Append a span"""
-        self.spans.append(span)
-        self.query_one(ListView).append(self._span_to_list_item(span))
-
-    def _span_to_list_item(self, span: Span) -> ListItem:
-        """Convert a span to a list item"""
-
-        return ListItem(
-            Label(f"{span.start}-{span.end} {span.label}"),
-        )
-
-    def _spans_to_list_items(self) -> list[ListItem]:
-        """Convert the spans to list items"""
-
-        return [self._span_to_list_item(span) for span in self.spans]
-
-
 class SpansAnnotator(BaseAnnotator):
     """A widget to allow free text span labelling"""
 
@@ -72,7 +42,7 @@ class SpansAnnotator(BaseAnnotator):
         if not options:
             options = DUMMY_OPTIONS
         self._options = options
-        self.spans = [SpanLabelled(0, 5, "dummy1")]
+        self.spans = []
 
     def compose(self) -> ComposeResult:
         with Vertical():
@@ -98,12 +68,13 @@ class SpansAnnotator(BaseAnnotator):
     def _get_selected_option(self) -> str:
         """Get the selected option"""
 
-        return self.query_one(RadioSet).pressed_button.label
+        return str(self.query_one(RadioSet).pressed_button.label)
 
     def reset_spans(self):
         """Reset the spans"""
 
         self.spans = []
+        self.query_one(SpansListView).reset_spans()
 
     def load_text(self, text: str):
         """Load the text into the text area"""
@@ -158,11 +129,8 @@ class SpanSelectableTextArea(TextArea):
 
     def action_submit_selection(self):
         """Submit the current selection"""
-        self.notify("What")
-
         if self._span:
             self.post_message(self._span)
-            self.notify(self.document.text[self._span.start : self._span.end + 1])
             self._span = None
 
     def get_document_actual_span(
@@ -196,3 +164,38 @@ class SpanSelectableTextArea(TextArea):
         actual_end += bottom_column
 
         return actual_start, actual_end
+
+
+class SpansListView(Widget):
+    """A widget to display the spans"""
+
+    BORDER_TITLE = "Spans"
+
+    def __init__(self):
+        super().__init__()
+        self._spans = []
+
+    def compose(self) -> ComposeResult:
+        yield ListView(*self._spans_to_list_items())
+
+    def append_span(self, span: Span) -> None:
+        """Append a span"""
+        self._spans.append(span)
+        self.query_one(ListView).append(self._span_to_list_item(span))
+
+    def _span_to_list_item(self, span: Span) -> ListItem:
+        """Convert a span to a list item"""
+
+        return ListItem(
+            Label(f"{span.start}-{span.end} {span.label}"),
+        )
+
+    def _spans_to_list_items(self) -> list[ListItem]:
+        """Convert the spans to list items"""
+
+        return [self._span_to_list_item(span) for span in self._spans]
+
+    def reset_spans(self):
+        """Reset the spans"""
+        self._spans = []
+        self.query_one(ListView).clear()

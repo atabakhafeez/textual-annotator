@@ -2,15 +2,37 @@
   {
     "example": "This is an example sentence",
     "meta": {
-      "label": "Valid",
-      "spans": null
+      "label": null,
+      "spans": [
+        {
+          "start": 19,
+          "end": 27,
+          "label": "dummy1"
+        }
+      ]
     }
   },
   {
     "example": "This is another example sentence",
     "meta": {
-      "label": "Valid",
-      "spans": null
+      "label": null,
+      "spans": [
+        {
+          "start": 24,
+          "end": 32,
+          "label": "dummy1"
+        },
+        {
+          "start": 16,
+          "end": 32,
+          "label": "dummy1"
+        },
+        {
+          "start": 8,
+          "end": 15,
+          "label": "dummy1"
+        }
+      ]
     }
   }
 ]

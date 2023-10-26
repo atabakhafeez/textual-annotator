@@ -69,11 +69,9 @@ class TextualAnnotator(App):
 
         spans = event.spans
         if spans:
-            self.mark_example_span(
-                self.example_index, Span(event.start, event.end, event.label)
-            )
+            self.mark_example_span(self.example_index, event.spans)
 
-        print(event, "submitted")
+        self.notify(f"{event}")
         self.update_progress()
         self.example_index += 1
 
@@ -82,25 +80,19 @@ class TextualAnnotator(App):
         progress = self.query_one(AnnotationProgress)
         progress.update(len(self.annotations))
 
-    def mark_example_label(self, example_index: int, label: str) -> str | None:
+    def mark_example_label(self, example_index: int, label: str) -> None:
         """Mark an example with a label"""
-        if annotation := self.annotations.get(example_index):
-            if annotation.meta.label == label:
-                return None
-
         self.annotations[example_index] = Annotation(
             example=self.examples[example_index],
             meta=AnnotationMeta(label=label),
         )
-        return label
 
-    def mark_example_span(self, example_index: int, span: Span) -> Span | None:
+    def mark_example_span(self, example_index: int, spans: list[Span]) -> None:
         """Mark an example with a label"""
-        if annotation := self.annotations.get(example_index):
-            if span in annotation.meta.spans:
-                return None
-
-        return Span(span.start, span.end, span.label)
+        self.annotations[example_index] = Annotation(
+            example=self.examples[example_index],
+            meta=AnnotationMeta(spans=spans),
+        )
 
     def watch_example_index(self, example_index: int):
         """Watch the example index and update the annotation text"""

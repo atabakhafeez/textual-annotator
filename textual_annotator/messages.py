@@ -18,18 +18,11 @@ class OptionLabelled(Message):
 
 
 @dataclass
-class SpansLabelled(Message):
-    """A message to indicate the labelled spans"""
-
-    spans: List[Span]
-
-
-@dataclass
 class LabelSubmitted(Message):
     """A message to indicate the submitted label"""
 
     label: Optional[OptionLabelled] = None
-    spans: Optional[SpansLabelled] = None
+    spans: Optional[List[Span]] = None
 
 
 @dataclass
