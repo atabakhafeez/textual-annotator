@@ -32,7 +32,7 @@ class TextualAnnotator(App):
 
     BINDINGS = [
         # Save the annotations
-        Binding("ctrl+s", "save", "Save the annotations"),
+        Binding("ctrl+s", "save", "Save the annotations", priority=True),
     ]
 
     example_index = reactive(0)
@@ -71,7 +71,6 @@ class TextualAnnotator(App):
         if spans:
             self.mark_example_span(self.example_index, event.spans)
 
-        self.notify(f"{event}")
         self.update_progress()
         self.example_index += 1
 
@@ -114,9 +113,12 @@ class TextualAnnotator(App):
 
     def action_save(self):
         """Save the annotations"""
-        print("Saving annotations...")
-        print(self.annotations)
+        if not self.annotations:
+            self.notify("No annotations to save")
+            return
+
         save_annotations(self.annotations.values())
+        self.notify("Annotations saved")
 
 
 SOME_LONG_TEXT = (

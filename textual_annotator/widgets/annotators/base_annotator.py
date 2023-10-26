@@ -6,3 +6,5 @@ from textual.containers import ScrollableContainer
 
 class BaseAnnotator(ScrollableContainer):
     """A base class for the annotator"""
+
+    BORDER_TITLE = "Annotator"

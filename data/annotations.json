@@ -5,8 +5,8 @@
       "label": null,
       "spans": [
         {
-          "start": 19,
-          "end": 27,
+          "start": 11,
+          "end": 20,
           "label": "dummy1"
         }
       ]
@@ -18,18 +18,8 @@
       "label": null,
       "spans": [
         {
-          "start": 24,
-          "end": 32,
-          "label": "dummy1"
-        },
-        {
-          "start": 16,
-          "end": 32,
-          "label": "dummy1"
-        },
-        {
-          "start": 8,
-          "end": 15,
+          "start": 13,
+          "end": 20,
           "label": "dummy1"
         }
       ]

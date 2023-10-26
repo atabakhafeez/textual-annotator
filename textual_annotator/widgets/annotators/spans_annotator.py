@@ -80,6 +80,7 @@ class SpansAnnotator(BaseAnnotator):
         """Load the text into the text area"""
 
         self.query_one(SpanSelectableTextArea).load_text(text)
+        self.query_one(SpansListView).text = text
 
 
 class SpanSelectableTextArea(TextArea):
@@ -173,6 +174,7 @@ class SpansListView(Widget):
 
     def __init__(self):
         super().__init__()
+        self.text = ""
         self._spans = []
 
     def compose(self) -> ComposeResult:
@@ -187,7 +189,10 @@ class SpansListView(Widget):
         """Convert a span to a list item"""
 
         return ListItem(
-            Label(f"{span.start}-{span.end} {span.label}"),
+            Label(
+                f"Start: {span.start} End: {span.end}"
+                f" Label: {span.label} Text: {self.text[span.start:span.end]}"
+            )
         )
 
     def _spans_to_list_items(self) -> list[ListItem]:
