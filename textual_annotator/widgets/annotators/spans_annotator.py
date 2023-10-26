@@ -15,7 +15,7 @@ from textual.widget import Widget
 from textual.widgets import TextArea, RadioSet, RadioButton, ListView, ListItem, Label
 
 from textual_annotator.annotations import Span
-from textual_annotator.widgets.annotators.base import BaseAnnotator
+from .base_annotator import BaseAnnotator
 
 
 @dataclass

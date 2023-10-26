@@ -1,4 +1,5 @@
 """This module contains the messages used by the widgets."""
+
 from __future__ import annotations
 
 from dataclasses import dataclass

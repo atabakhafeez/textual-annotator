@@ -5,7 +5,7 @@ from textual import on
 from textual.app import ComposeResult
 from textual.widgets import Input
 
-from textual_annotator.widgets.annotators.base import BaseAnnotator
+from .base_annotator import BaseAnnotator
 
 
 class FreeTextAnnotator(BaseAnnotator):

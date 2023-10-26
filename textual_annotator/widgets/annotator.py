@@ -10,16 +10,16 @@ from textual.containers import Vertical, Horizontal
 from textual.widget import Widget
 from textual.widgets import Button
 
+from textual_annotator.messages import LabelSubmitted, LabelSkipped
 from .annotation_viewer import AnnotationViewer
 from .annotators.freetext_annotator import FreeTextAnnotator
 from .annotators.options_annotator import OptionsAnnotator
 from .annotators.spans_annotator import SpansAnnotator
-from .messages import LabelSubmitted, LabelSkipped
 
 
 # pylint: disable=fixme
 # TODO: Fix scrolling
-class AnnotatorMain(Widget):
+class Annotator(Widget):
     """The main widget to show the current annotation"""
 
     class SkipButton(Button):

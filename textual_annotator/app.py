@@ -18,8 +18,8 @@ from textual_annotator.annotations import (
     Span,
     save_annotations,
 )
-from textual_annotator.widgets.main import AnnotatorMain
-from textual_annotator.widgets.messages import LabelSubmitted
+from textual_annotator.messages import LabelSubmitted
+from textual_annotator.widgets.annotator import Annotator
 from textual_annotator.widgets.sidebar import AnnotationProgress, Sidebar
 
 
@@ -53,7 +53,7 @@ class TextualAnnotator(App):
 
     def compose(self) -> ComposeResult:
         yield Sidebar(total_examples=len(self.examples))
-        yield AnnotatorMain(
+        yield Annotator(
             options=self.options,
             free_text=self.free_text,
             span_labelling=self.span_labelling,
@@ -104,7 +104,7 @@ class TextualAnnotator(App):
 
     def watch_example_index(self, example_index: int):
         """Watch the example index and update the annotation text"""
-        self.query_one(AnnotatorMain).update_viewer(self.examples[example_index])
+        self.query_one(Annotator).update_viewer(self.examples[example_index])
 
     def validate_example_index(self, example_index: int) -> int:
         """Validate the example index"""
