@@ -51,7 +51,7 @@ AnnotatorMain {
   height: 1fr;
   width: 1fr;
   margin: 1 2;
-  padding: 2 12;
+  padding: 0 12;
   background: $background;
 }
 
@@ -75,20 +75,24 @@ AnnotatorMain #annotator {
 }
 
 AnnotatorMain #buttons {
-    dock: bottom;
     height: auto;
+    dock: bottom;
     layout: grid;
     grid-size: 2;
     grid-gutter: 2;
-    padding: 2;
+    padding: 0 30;
 }
 
 AnnotatorMain #buttons Button {
     width: 100%;
+    align: center middle;
 }
 
 BaseAnnotator {
     height: auto;
+    border: tall $accent;
+    padding: 1 2;
+    margin: 1 2;
 }
 
 FreeTextAnnotator Input {
@@ -122,8 +126,20 @@ SpansAnnotator RadioSet {
     width: 100%;
     layout: grid;
     grid-size: 3;
-    grid-gutter: 2;
+    grid-gutter: 0;
+    margin: 1 2;
+    padding: 0 0;
+    border: tall $accent;
+}
+
+SpansAnnotator SpansListView {
+    width: 100%;
+    height: auto;
     margin: 1 2;
     padding: 1 2;
     border: tall $accent;
+}
+
+SpansAnnotator VerticalScroll {
+    height: auto;
 }

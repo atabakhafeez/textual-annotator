@@ -13,10 +13,12 @@ from textual.widgets import Button
 from .annotation_viewer import AnnotationViewer
 from .annotators.freetext_annotator import FreeTextAnnotator
 from .annotators.options_annotator import OptionsAnnotator
-from .annotators.spans_annotator import SpanSelectableTextArea, SpansAnnotator
+from .annotators.spans_annotator import SpansAnnotator
 from .messages import LabelSubmitted, LabelSkipped
 
 
+# pylint: disable=fixme
+# TODO: Fix scrolling
 class AnnotatorMain(Widget):
     """The main widget to show the current annotation"""
 
@@ -79,13 +81,13 @@ class AnnotatorMain(Widget):
             self.query_one(FreeTextAnnotator).reset_input()
 
         if self._span_labelling:
-            spans = self.query_one(SpanSelectableTextArea).spans
+            spans = self.query_one(SpansAnnotator).spans
             self.post_message(LabelSubmitted(spans=spans))
-            self.query_one(SpanSelectableTextArea).reset_spans()
+            self.query_one(SpansAnnotator).reset_spans()
 
     def update_viewer(self, text: str):
         """Update the text of the annotation viewer"""
         if not self._span_labelling:
             self.query_one(AnnotationViewer).update_text(text)
         else:
-            self.query_one(SpanSelectableTextArea).load_text(text)
+            self.query_one(SpansAnnotator).load_text(text)

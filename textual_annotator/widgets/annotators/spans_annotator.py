@@ -1,4 +1,5 @@
 """A widget to allow free text span labelling"""
+from __future__ import annotations
 
 from dataclasses import dataclass
 from typing import Tuple, List
@@ -9,7 +10,9 @@ from textual.binding import Binding
 from textual.containers import Vertical
 from textual.document._document import Location
 from textual.message import Message
-from textual.widgets import TextArea, RadioSet, RadioButton
+from textual.reactive import reactive
+from textual.widget import Widget
+from textual.widgets import TextArea, RadioSet, RadioButton, ListView, ListItem, Label
 
 from textual_annotator.annotations import Span
 from textual_annotator.widgets.annotators.base import BaseAnnotator
@@ -21,10 +24,38 @@ class SpanLabelled(Message):
 
     start: int
     end: int
-    label: str
+    label: str | None = None
 
 
 DUMMY_OPTIONS = ["dummy1", "dummy2", "dummy3"]
+
+
+class SpansListView(Widget):
+    """A widget to display the spans"""
+
+    def __init__(self):
+        super().__init__()
+        self.spans = [Span(0, 5, "dummy1")]
+
+    def compose(self) -> ComposeResult:
+        yield ListView(*self._spans_to_list_items())
+
+    def append_span(self, span: Span) -> None:
+        """Append a span"""
+        self.spans.append(span)
+        self.query_one(ListView).append(self._span_to_list_item(span))
+
+    def _span_to_list_item(self, span: Span) -> ListItem:
+        """Convert a span to a list item"""
+
+        return ListItem(
+            Label(f"{span.start}-{span.end} {span.label}"),
+        )
+
+    def _spans_to_list_items(self) -> list[ListItem]:
+        """Convert the spans to list items"""
+
+        return [self._span_to_list_item(span) for span in self.spans]
 
 
 class SpansAnnotator(BaseAnnotator):
@@ -32,12 +63,14 @@ class SpansAnnotator(BaseAnnotator):
 
     BORDER_TITLE = "Spans Annotator"
 
+    spans: List[Span] = reactive([], always_update=True)
+
     def __init__(self, options: list[str] = None):
         super().__init__()
         if not options:
             options = DUMMY_OPTIONS
         self._options = options
-        self.spans = None
+        self.spans = [SpanLabelled(0, 5, "dummy1")]
 
     def compose(self) -> ComposeResult:
         with Vertical():
@@ -45,9 +78,35 @@ class SpansAnnotator(BaseAnnotator):
                 for label in self._options:
                     yield RadioButton(label=label, value=False, name=label)
                 radio_set.border_title = "Labels"
+                # pylint: disable=protected-access
+                radio_set._selected = 0
+                radio_set.action_toggle()
             yield SpanSelectableTextArea()
-            # pylint: disable=fixme
-            # TODO: Add widget to show the spans
+            yield SpansListView()
+
+    @on(SpanLabelled)
+    def _on_span_labelled(self, event: SpanLabelled) -> None:
+        """Handle the span labelled event"""
+        option = self._get_selected_option()
+        span = Span(event.start, event.end, option)
+
+        self.spans.append(span)
+        self.query_one(SpansListView).append_span(span)
+
+    def _get_selected_option(self) -> str:
+        """Get the selected option"""
+
+        return self.query_one(RadioSet).pressed_button.label
+
+    def reset_spans(self):
+        """Reset the spans"""
+
+        self.spans = []
+
+    def load_text(self, text: str):
+        """Load the text into the text area"""
+
+        self.query_one(SpanSelectableTextArea).load_text(text)
 
 
 class SpanSelectableTextArea(TextArea):
@@ -67,7 +126,7 @@ class SpanSelectableTextArea(TextArea):
         self.cursor_blink = False
         self.show_line_numbers = False
 
-        self.spans: List[Span] = []
+        self._span = None
 
     def on_mount(self) -> None:
         """Mount the widget"""
@@ -75,6 +134,9 @@ class SpanSelectableTextArea(TextArea):
         super().on_mount()
         self.cursor_blink = False
         self.show_line_numbers = False
+        self._bindings.bind(
+            "enter", "submit_selection", "Submit selection", show=True, priority=True
+        )
 
     async def _on_key(self, event: events.Key) -> None:
         """Ignore key events"""
@@ -90,9 +152,16 @@ class SpanSelectableTextArea(TextArea):
 
         if start != end:
             span_start, span_end = self.get_document_actual_span(start, end)
-            selected_text = self.document.text[span_start : span_end + 1]
+            self._span = SpanLabelled(span_start, span_end)
 
-            self.spans.append(SpanLabelled(span_start, span_end, selected_text))
+    def action_submit_selection(self):
+        """Submit the current selection"""
+        self.notify("What")
+
+        if self._span:
+            self.post_message(self._span)
+            self.notify(self.document.text[self._span.start : self._span.end + 1])
+            self._span = None
 
     def get_document_actual_span(
         self, start: Location, end: Location
@@ -126,7 +195,7 @@ class SpanSelectableTextArea(TextArea):
 
         return actual_start, actual_end
 
-    def reset_spans(self):
-        """Reset the spans"""
-
-        self.spans = []
+    # def reset_spans(self):
+    #     """Reset the spans"""
+    #
+    #     self.spans = []
