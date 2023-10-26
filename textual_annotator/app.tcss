@@ -51,7 +51,7 @@ Annotator {
   height: 1fr;
   width: 1fr;
   margin: 1 2;
-  padding: 0 12;
+  padding: 2 12;
   background: $background;
 }
 
@@ -59,6 +59,7 @@ Annotator AnnotationViewer {
     width: 1fr;
     height: 9;
     padding: 1 2;
+    margin: 2 0;
     background: $panel;
     border: $secondary tall;
     align: center middle;
@@ -79,18 +80,17 @@ Annotator #buttons Button {
 }
 
 BaseAnnotator {
-    height: 1fr;
+    height: auto;
     border: tall $accent;
     padding: 1 2;
-    margin: 1 2;
 }
 
 FreeTextAnnotator Input {
-    border: tall $accent;
+    border: none;
 }
 
 OptionsAnnotator RadioSet {
-    border: tall $accent;
+    border: none;
     width: 100%;
 }
 
