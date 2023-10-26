@@ -47,7 +47,7 @@ Sidebar #progress {
   height: 3;
 }
 
-AnnotatorMain {
+Annotator {
   height: 1fr;
   width: 1fr;
   margin: 1 2;
@@ -55,7 +55,7 @@ AnnotatorMain {
   background: $background;
 }
 
-AnnotatorMain AnnotationViewer {
+Annotator AnnotationViewer {
     width: 1fr;
     height: 9;
     padding: 1 2;
@@ -64,17 +64,7 @@ AnnotatorMain AnnotationViewer {
     align: center middle;
 }
 
-AnnotatorMain #annotator {
-    dock: bottom;
-    height: auto;
-}
-
-AnnotatorMain #annotator {
-    dock: bottom;
-    height: auto;
-}
-
-AnnotatorMain #buttons {
+Annotator #buttons {
     height: auto;
     dock: bottom;
     layout: grid;
@@ -83,13 +73,13 @@ AnnotatorMain #buttons {
     padding: 0 30;
 }
 
-AnnotatorMain #buttons Button {
+Annotator #buttons Button {
     width: 100%;
     align: center middle;
 }
 
 BaseAnnotator {
-    height: auto;
+    height: 1fr;
     border: tall $accent;
     padding: 1 2;
     margin: 1 2;
@@ -106,7 +96,6 @@ OptionsAnnotator RadioSet {
 
 SpansAnnotator {
     width: 1fr;
-    height: auto;
     padding: 1 2;
     background: $panel;
     border: $secondary tall;
@@ -115,8 +104,8 @@ SpansAnnotator {
 
 SpansAnnotator SpanSelectableTextArea {
     background: $panel;
-    width: 100%;
     height: auto;
+    width: 100%;
     margin: 1 2;
     padding: 1 2;
     border: tall $accent;

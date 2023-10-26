@@ -33,6 +33,8 @@ DUMMY_OPTIONS = ["dummy1", "dummy2", "dummy3"]
 class SpansListView(Widget):
     """A widget to display the spans"""
 
+    BORDER_TITLE = "Spans"
+
     def __init__(self):
         super().__init__()
         self.spans = [Span(0, 5, "dummy1")]
@@ -194,8 +196,3 @@ class SpanSelectableTextArea(TextArea):
         actual_end += bottom_column
 
         return actual_start, actual_end
-
-    # def reset_spans(self):
-    #     """Reset the spans"""
-    #
-    #     self.spans = []

@@ -1,8 +1,8 @@
 """Base class for the annotator"""
 from __future__ import annotations
 
-from textual.scroll_view import ScrollView
+from textual.containers import ScrollableContainer
 
 
-class BaseAnnotator(ScrollView):
+class BaseAnnotator(ScrollableContainer):
     """A base class for the annotator"""
