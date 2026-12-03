@@ -1,14 +1,11 @@
-"""
-This module contains the widgets for the sidebar.
-"""
+"""The sidebar, showing info about the current annotation project."""
 
 from __future__ import annotations
 
 from dataclasses import dataclass
 
-from rich.text import Text
 from textual.app import ComposeResult
-from textual.containers import Vertical
+from textual.containers import Vertical, VerticalGroup
 from textual.message import Message
 from textual.reactive import reactive
 from textual.widget import Widget
@@ -16,9 +13,9 @@ from textual.widgets import Label, ProgressBar, Static
 
 
 class ProgressCount(Widget):
-    """A widget to show the progress count"""
+    """A widget to show the progress count."""
 
-    count: int = reactive(0)
+    count: reactive[int] = reactive(0)
 
     def __init__(self, total_examples: int = 0):
         super().__init__()
@@ -29,11 +26,11 @@ class ProgressCount(Widget):
 
 
 class AnnotationProgress(Widget):
-    """A widget to show the annotation progress"""
+    """A widget to show the annotation progress."""
 
     @dataclass
     class AnnotationComplete(Message):
-        """A message to indicate the annotation is complete"""
+        """Posted when every example has been annotated."""
 
     def __init__(self, total_examples: int = 0):
         super().__init__()
@@ -44,8 +41,8 @@ class AnnotationProgress(Widget):
         yield ProgressBar(total=self.total_examples, show_eta=False, name="Progress")
         yield ProgressCount(total_examples=self.total_examples)
 
-    def update(self, count: int):
-        """Advance the progress"""
+    def update(self, count: int) -> None:
+        """Set the number of examples annotated so far."""
         self.query_one(ProgressBar).update(progress=count)
         self.query_one(ProgressCount).count = count
 
@@ -54,29 +51,18 @@ class AnnotationProgress(Widget):
 
 
 class Sidebar(Widget):
-    """A sidebar widget to show info about the current annotation project"""
-
-    COMPONENT_CLASSES = {"app-title", "app-subtitle"}
+    """A sidebar widget to show info about the current annotation project."""
 
     def __init__(self, total_examples: int):
         super().__init__()
         self.total_examples = total_examples
 
     def compose(self) -> ComposeResult:
-        with Vertical(id="sidebar-header-container"):
-            yield Static(
-                Text(
-                    "Textual Annotator",
-                    style=self.get_component_rich_style("app-title"),
-                )
-            )
-            yield Static(
-                Text(
-                    "Annotate data in your terminal",
-                    style=self.get_component_rich_style("app-subtitle"),
-                )
-            )
+        # Styled from app.tcss rather than with component styles baked into
+        # rich.Text, so the sidebar follows whichever theme is active.
+        with VerticalGroup(id="sidebar-header-container"):
+            yield Static("Textual Annotator", classes="app-title")
+            yield Static("Annotate data in your terminal", classes="app-subtitle")
 
-        with Vertical(id="sidebar-body-container"):
-            with Vertical(id="progress"):
-                yield AnnotationProgress(total_examples=self.total_examples)
+        with Vertical(id="sidebar-body-container"), VerticalGroup(id="progress"):
+            yield AnnotationProgress(total_examples=self.total_examples)
