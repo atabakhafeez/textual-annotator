@@ -1,23 +1,45 @@
-[tool.poetry]
+[project]
 name = "textual-annotator"
-version = "0.1.0"
+version = "0.2.0"
 description = "Interactive Text Annotation within the Terminal"
-authors = ["Atabak Hafeez <atabak.hafeez@hrforecast.de>"]
-license = "MIT"
+authors = [{ name = "Atabak Hafeez" }]
+license = { text = "MIT" }
 readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "textual>=8.2.8",
+    "typer>=0.27.3",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.9,<3.13"
-textual = "^0.40.0"
-typer = "^0.9.0"
-pandas = "^2.1.1"
-dataclasses-json = "^0.6.1"
-
-
-[tool.poetry.group.dev.dependencies]
-textual-dev = "^1.2.1"
-pylint = "^3.0.1"
+[project.scripts]
+textual-annotator = "textual_annotator.cli:app"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+# Flat layout: the package sits at the repo root, not under src/.
+module-root = ""
+module-name = "textual_annotator"
+
+[dependency-groups]
+dev = [
+    "textual-dev>=1.8.0",
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.14.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "D"]
+# D102/D107: Textual lifecycle methods (compose, render, __init__) are
+# self-describing; docstrings on them are noise.
+ignore = ["D203", "D213", "D102", "D107"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

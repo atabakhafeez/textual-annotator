@@ -1,41 +1,26 @@
-$main-lighten-2: #9061F9;
-$main-lighten-1: #7E3AF2;
-$main: #6C2BD9;
-$main-darken-1: #5521B5;
-$main-darken-2: #4A1D96;
-
-$left-border-trim: vkey $main-lighten-2 15%;
-
-* {
-  scrollbar-color: $panel;
-  scrollbar-color-hover: $main-lighten-1 40%;
-  scrollbar-color-active: $main-darken-1;
-  scrollbar-background-active: $background;
-  scrollbar-background-hover: $background;
-}
+/* Colours come from the "annotator" theme (textual_annotator/theme.py), so
+   every rule below uses design tokens and follows the active theme. */
 
 Sidebar {
   dock: left;
   height: 1fr;
   width: 42;
-  background: $background 15%;
+  background: $surface;
 }
 
 Sidebar #sidebar-header-container {
   height: 4;
   padding: 1 2;
-  background: $main-darken-2 10%;
+  background: $panel;
 }
 
 Sidebar .app-title {
-  color: $main-lighten-2;
+  color: $text-accent;
   text-style: bold;
-  background: $main-darken-2 10%;
 }
 
 Sidebar .app-subtitle {
   color: $text-muted;
-  background: $main-darken-2 10%;
 }
 
 Sidebar #sidebar-body-container {
@@ -50,85 +35,86 @@ Sidebar #progress {
 Annotator {
   height: 1fr;
   width: 1fr;
-  margin: 1 2;
-  padding: 2 12;
+  padding: 1 2;
   background: $background;
 }
 
+Annotator #annotator-body {
+  height: 1fr;
+  width: 1fr;
+  padding: 0 1;
+}
+
 Annotator AnnotationViewer {
-    width: 1fr;
-    height: 9;
-    padding: 1 2;
-    margin: 2 0;
-    background: $panel;
-    border: $secondary tall;
-    align: center middle;
+  width: 1fr;
+  height: 9;
+  padding: 1 2;
+  margin: 1 0;
+  background: $panel;
+  border: tall $secondary;
+  content-align: center middle;
 }
 
 Annotator #buttons {
-    height: auto;
-    dock: bottom;
-    layout: grid;
-    grid-size: 2;
-    grid-gutter: 2;
-    padding: 0 30;
+  height: auto;
+  dock: bottom;
+  layout: grid;
+  grid-size: 2;
+  grid-gutter: 2;
+  padding: 1 10 0 10;
 }
 
 Annotator #buttons Button {
-    width: 100%;
-    align: center middle;
+  width: 100%;
 }
 
 BaseAnnotator {
-    height: auto;
-    border: tall $accent;
-    padding: 1 2;
+  height: auto;
+  margin: 1 0;
+  padding: 1 2;
+  background: $surface;
+  border: tall $accent;
 }
 
 FreeTextAnnotator Input {
-    border: none;
+  border: none;
 }
 
 OptionsAnnotator RadioSet {
-    border: none;
-    width: 100%;
-}
-
-SpansAnnotator {
-    width: 1fr;
-    padding: 1 2;
-    background: $panel;
-    border: $secondary tall;
-    align: center middle;
-}
-
-SpansAnnotator SpanSelectableTextArea {
-    background: $panel;
-    height: auto;
-    width: 100%;
-    margin: 1 2;
-    padding: 1 2;
-    border: tall $accent;
+  border: none;
+  width: 100%;
 }
 
 SpansAnnotator RadioSet {
-    width: 100%;
-    layout: grid;
-    grid-size: 3;
-    grid-gutter: 0;
-    margin: 1 2;
-    padding: 0 0;
-    border: tall $accent;
+  width: 100%;
+  layout: grid;
+  grid-size: 3;
+  grid-gutter: 0;
+  margin-bottom: 1;
+  border: round $accent 60%;
+}
+
+SpansAnnotator SpanSelectableTextArea {
+  height: auto;
+  max-height: 16;
+  width: 100%;
+  margin-bottom: 1;
+  padding: 0 1;
+  background: $panel;
+  border: round $accent 60%;
 }
 
 SpansAnnotator SpansListView {
-    width: 100%;
-    height: auto;
-    margin: 1 2;
-    padding: 1 2;
-    border: tall $accent;
+  width: 100%;
+  height: auto;
+  max-height: 10;
+  padding: 0 1;
+  background: $panel;
+  border: round $accent 60%;
 }
 
-SpansAnnotator VerticalScroll {
-    height: auto;
+SpansAnnotator ListView {
+  height: auto;
+  max-height: 8;
+  background: transparent;
 }

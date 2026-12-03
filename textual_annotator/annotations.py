@@ -1,64 +1,79 @@
-"""
-This module contains the dataclasses to represent the annotations.
-"""
+"""Dataclasses and (de)serialisation for annotations."""
+
+from __future__ import annotations
 
 import json
-from dataclasses import dataclass
-from typing import Union
+from collections.abc import Iterable
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
+from typing import Any
 
-from dataclasses_json import dataclass_json
-
-from textual_annotator import DATA_FOLDER
+DEFAULT_OUTPUT = Path("annotations.json")
 
 
-@dataclass_json
 @dataclass
 class Span:
-    """A dataclass to represent a span"""
+    """A labelled character range within an example."""
 
     start: int
     end: int
     label: str
 
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Span:
+        """Build a span from its serialised form."""
+        return cls(start=data["start"], end=data["end"], label=data["label"])
 
-@dataclass_json
+
 @dataclass
 class AnnotationMeta:
-    """A dataclass to represent the annotation meta"""
+    """Everything the annotator recorded about a single example."""
 
-    label: Union[str, None] = None
-    spans: list[Span] = None
+    label: str | None = None
+    spans: list[Span] = field(default_factory=list)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> AnnotationMeta:
+        """Build annotation meta from its serialised form."""
+        return cls(
+            label=data.get("label"),
+            spans=[Span.from_dict(span) for span in data.get("spans") or []],
+        )
 
 
-@dataclass_json
 @dataclass
 class Annotation:
-    """A dataclass to represent an annotation"""
+    """An example paired with its annotation meta."""
 
     example: str
     meta: AnnotationMeta
 
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Annotation:
+        """Build an annotation from its serialised form."""
+        return cls(example=data["example"], meta=AnnotationMeta.from_dict(data["meta"]))
 
-def export_annotations(annotations: list[Annotation]) -> str:
-    """Export the annotations"""
-    annotations_list = [x.to_dict() for x in annotations]
-    return json.dumps(annotations_list, indent=2)
+
+def export_annotations(annotations: Iterable[Annotation]) -> str:
+    """Serialise annotations to a JSON document."""
+    return json.dumps([asdict(annotation) for annotation in annotations], indent=2)
 
 
 def import_annotations(data: str) -> list[Annotation]:
-    """Import the annotations"""
-    annotations_dict = json.loads(data)
-    # pylint: disable=no-member
-    return [Annotation.from_dict(x) for x in annotations_dict]
+    """Deserialise annotations from a JSON document."""
+    return [Annotation.from_dict(item) for item in json.loads(data)]
 
 
-def save_annotations(annotations: list[Annotation]):
-    """Save the annotations"""
-    with open(DATA_FOLDER / "annotations.json", "w", encoding="utf-8") as f:
-        f.write(export_annotations(annotations))
+def save_annotations(
+    annotations: Iterable[Annotation], path: Path = DEFAULT_OUTPUT
+) -> Path:
+    """Write annotations to ``path``, returning where they landed."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(export_annotations(annotations), encoding="utf-8")
+    return path
 
 
-def load_annotations() -> dict[int, Annotation]:
-    """Load the annotations"""
-    with open(DATA_FOLDER / "annotations.json", "r", encoding="utf-8") as f:
-        return import_annotations(f.read())
+def load_annotations(path: Path = DEFAULT_OUTPUT) -> list[Annotation]:
+    """Read annotations previously written by :func:`save_annotations`."""
+    return import_annotations(Path(path).read_text(encoding="utf-8"))

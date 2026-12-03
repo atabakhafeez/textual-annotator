@@ -1,7 +1,5 @@
-"""
-This module is the base __init__ for the textual_annotator package.
-"""
+"""Interactive text annotation within the terminal."""
 
-import pathlib
+__version__ = "0.2.0"
 
-DATA_FOLDER = pathlib.Path(__file__).parent.parent / "data"
+__all__ = ["__version__"]
